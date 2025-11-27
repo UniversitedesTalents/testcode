@@ -39,6 +39,13 @@ const QUICK_ACTIONS = [
       en: 'Club Med Live',
     },
   },
+  {
+    id: 'understanding_projects',
+    labels: {
+      fr: 'Understanding compagny projects',
+      en: 'Understanding compagny projects',
+    },
+  },
 ];
 
 const KEYWORDS = {
@@ -48,6 +55,7 @@ const KEYWORDS = {
     activities: ['activité', 'activités', 'atelier', 'ateliers'],
     dresscode: ['dress code', 'tenue', 'code vestimentaire'],
     clubmedlive: ['club med live', 'show', 'concert', 'soirée'],
+    understanding_projects: ['understanding compagny projects', 'global learning project'],
   },
   en: {
     programme: ['program', 'programme', 'schedule', 'agenda'],
@@ -55,6 +63,7 @@ const KEYWORDS = {
     activities: ['activities', 'activity', 'workshop', 'workshops'],
     dresscode: ['dress code', 'outfit', 'look'],
     clubmedlive: ['club med live', 'show', 'concert', 'live'],
+    understanding_projects: ['understanding compagny projects', 'global learning project'],
   },
 };
 
@@ -903,13 +912,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function respondToAction(actionId) {
     if (state.data && state.day) {
-      const handlers = {
-        programme: buildProgrammeResponse,
-        activities: buildActivitiesResponse,
-        groupes: buildGroupsResponse,
-        dresscode: buildDressCodeResponse,
-        clubmedlive: buildLiveResponse,
-      };
+    const handlers = {
+      programme: buildProgrammeResponse,
+      activities: buildActivitiesResponse,
+      groupes: buildGroupsResponse,
+      dresscode: buildDressCodeResponse,
+      clubmedlive: buildLiveResponse,
+      understanding_projects: buildUnderstandingProjectsResponse,
+    };
 
       const handler = handlers[actionId];
       if (!handler) {
@@ -1057,6 +1067,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const link = collectLink(sorted, state.lang, UI_TEXT[state.lang].defaultLink);
 
     return { message, details, link };
+  }
+
+  function buildUnderstandingProjectsResponse() {
+    const link = {
+      url: 'https://clubmedoffice.sharepoint.com/sites/MANAGERHUB/SitePages/Global%20Learning%20Project.aspx',
+      label: 'Global Learning Project',
+    };
+
+    const message =
+      state.lang === 'fr'
+        ? 'Accède au Global Learning Project via le lien ci-dessous :'
+        : 'Access the Global Learning Project with the link below:';
+
+    return { message, link };
   }
 
   function respondWithFallback() {
